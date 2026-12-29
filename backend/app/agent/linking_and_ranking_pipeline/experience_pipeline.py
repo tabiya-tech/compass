@@ -161,7 +161,7 @@ class ExperiencePipeline:
                       responsibilities: list[str],
                       company_name: Optional[str],
                       country_of_interest: Country,
-                      work_type: WorkType) -> ExperiencePipelineResponse:
+                      work_type: Optional[WorkType]) -> ExperiencePipelineResponse:
         """
         The pipeline for finding the top skills for the given experience.
 
@@ -185,7 +185,7 @@ class ExperiencePipeline:
                     metadata={
                         "company_name": company_name,
                         "country_of_interest": country_of_interest.value,
-                        "work_type": work_type.name,
+                        "work_type": work_type.name if work_type else None,
                         "number_of_clusters": self._config.number_of_clusters,
                     },
             ) as pipeline_observation:
@@ -210,7 +210,7 @@ class ExperiencePipeline:
                        responsibilities: list[str],
                        company_name: Optional[str],
                        country_of_interest: Country,
-                       work_type: WorkType) -> ExperiencePipelineResponse:
+                       work_type: Optional[WorkType]) -> ExperiencePipelineResponse:
         """
         Run the pipeline. See `execute`, which wraps this with sampling and observability.
         """
@@ -359,7 +359,7 @@ class ExperiencePipeline:
                              experience_title: str,
                              company_name: Optional[str],
                              country_of_interest: Country,
-                             work_type: WorkType) -> ClusterPipelineResult:
+                             work_type: Optional[WorkType]) -> ClusterPipelineResult:
         llm_stats = []
         
         # 2.1 Infer the occupations and associated skills
